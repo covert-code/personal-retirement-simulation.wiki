@@ -35,12 +35,16 @@ CALL user_create(
     <{IN user_title varchar(20)}>,
     <{IN user_fname varchar(60)}>,
     <{IN user_initial varchar(1)}>,
-    <{IN user_lname varchar(60)}>);
+    <{IN user_lname varchar(60)}>
+);
 ```
 Creates a new user. Does nothing if the user email is already registered.
 ### user_delete
 ```sql
-CALL user_delete(<{IN user_email varchar(255)}>, <{IN user_password varchar(60)}>);
+CALL user_delete(
+    <{IN user_email varchar(255)}>,
+    <{IN user_password varchar(60)}>
+);
 ```
 Given a valid user email and BCrypt password hash combination, deletes a user's data completely in a manner compliant with GDPR deletion recommendations.
 ### user_exists
@@ -50,22 +54,40 @@ CALL user_exists(<{IN user_email varchar(255)}>);
 Given an email, returns whether or not that email address is registered.
 ### user_read
 ```sql
-CALL user_read(<{IN user_email varchar(255)}>, <{IN user_password varchar(60)}>);
+CALL user_read(
+    <{IN user_email varchar(255)}>,
+    <{IN user_password varchar(60)}>
+);
 ```
 Given a valid user email and BCrypt password hash combination, returns user basic information (email, name fields).
 ### user_update_email
 ```sql
-CALL user_update_email(<{IN user_email varchar(255)}>, <{IN user_password varchar(60)}>, <{IN user_new_email varchar(60)}>);
+CALL user_update_email(
+    <{IN user_email varchar(255)}>,
+    <{IN user_password varchar(60)}>,
+    <{IN user_new_email varchar(60)}>
+);
 ```
 Given a valid user email and BCrypt password hash combination, as well as a new email address that is not already registered to another account, changes the user's email to the new email address.
 ### user_update_name
 ```sql
-CALL user_update_name(<{IN user_email varchar(255)}>, <{IN user_password varchar(60)}>, <{IN user_title varchar(20)}>, <{IN user_fname varchar(60)}>, <{IN user_initial varchar(1)}>, <{IN user_lname varchar(60)}>);
+CALL user_update_name(
+    <{IN user_email varchar(255)}>,
+    <{IN user_password varchar(60)}>,
+    <{IN user_title varchar(20)}>,
+    <{IN user_fname varchar(60)}>,
+    <{IN user_initial varchar(1)}>,
+    <{IN user_lname varchar(60)}>
+);
 ```
 Given a valid user email and BCrypt password hash combination, as well as fields for new name, changes the registered name of that user.
 ### user_update_password
 ```sql
-CALL user_update_password(<{IN user_email varchar(255)}>, <{IN user_password varchar(60)}>, <{IN user_new_password varchar(60)}>);
+CALL user_update_password(
+    <{IN user_email varchar(255)}>,
+    <{IN user_password varchar(60)}>,
+    <{IN user_new_password varchar(60)}>
+);
 ```
 Given a valid user email and BCrypt password hash combination, and a new BCrypt password hash, changes the user password hash to the new hash.
 # Surveys
