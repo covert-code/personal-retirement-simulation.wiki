@@ -6,14 +6,18 @@ The following stored procedures are accessible to server user execute privilege 
 ```sql
 CALL auth_login(<{IN user_email varchar(255)}>, <{IN user_password char(60)}>);
 ```
+Given a valid user email and BCrypt password hash combination, returns a client ID and corresponding authentication code for token use.
 ### auth_logout
 ```sql
 CALL auth_logout(<{IN token_client_id int(10) unsigned}>, <{IN token_auth_code char(40)}>);
 ```
+Given a valid client ID and corresponding authentication code, revokes the authentication validity of that combination.
 ### auth_purge
 ```sql
 CALL auth_purge(<{IN user_email varchar(255)}>, <{IN user_password char(60)}>);
 ```
+Given a valid user email and BCrypt password hash combination, revokes all client ID/authentication code combinations.
+
 ## User Accounts
 ### user_create
 ```sql
