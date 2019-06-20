@@ -31,7 +31,8 @@ Given a valid user email and BCrypt password hash combination, revokes all clien
 ### user_create
 ```sql
 CALL user_create(
-    <{IN user_email varchar(255)}>, <{IN user_password char(60)}>,
+    <{IN user_email varchar(255)}>,
+    <{IN user_password char(60)}>,
     <{IN user_title varchar(20)}>,
     <{IN user_fname varchar(60)}>,
     <{IN user_initial varchar(1)}>,
