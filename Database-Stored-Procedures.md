@@ -4,111 +4,111 @@ The following stored procedures are accessible to server user execute privilege 
 ## Session Authentication
 ### auth_login
 ```sql
-CALL `retirement_simulation_study`.`auth_login`(<{IN user_email varchar(255)}>, <{IN user_password char(60)}>);
+CALL retirement_simulation_study.auth_login(<{IN user_email varchar(255)}>, <{IN user_password char(60)}>);
 ```
 ### auth_logout
 ```sql
-CALL `retirement_simulation_study`.`auth_logout`(<{IN token_client_id int(10) unsigned}>, <{IN token_auth_code char(40)}>);
+CALL retirement_simulation_study.auth_logout(<{IN token_client_id int(10) unsigned}>, <{IN token_auth_code char(40)}>);
 ```
 ### auth_purge
 ```sql
-CALL `retirement_simulation_study`.`auth_purge`(<{IN user_email varchar(255)}>, <{IN user_password char(60)}>);
+CALL retirement_simulation_study.auth_purge(<{IN user_email varchar(255)}>, <{IN user_password char(60)}>);
 ```
 ## User Accounts
 ### user_create
 ```sql
-CALL `retirement_simulation_study`.`user_create`(<{IN user_email varchar(255)}>, <{IN user_password char(60)}>, <{IN user_title varchar(20)}>, <{IN user_fname varchar(60)}>, <{IN user_initial varchar(1)}>, <{IN user_lname varchar(60)}>);
+CALL retirement_simulation_study.user_create(<{IN user_email varchar(255)}>, <{IN user_password char(60)}>, <{IN user_title varchar(20)}>, <{IN user_fname varchar(60)}>, <{IN user_initial varchar(1)}>, <{IN user_lname varchar(60)}>);
 ```
 ### user_delete
 ```sql
-CALL `retirement_simulation_study`.`user_delete`(<{IN user_email varchar(255)}>, <{IN user_password varchar(60)}>);
+CALL retirement_simulation_study.user_delete(<{IN user_email varchar(255)}>, <{IN user_password varchar(60)}>);
 ```
 ### user_exists
 ```sql
-CALL `retirement_simulation_study`.`user_exists`(<{IN user_email varchar(255)}>);
+CALL retirement_simulation_study.user_exists(<{IN user_email varchar(255)}>);
 ```
 ### user_read
 ```sql
-CALL `retirement_simulation_study`.`user_read`(<{IN user_email varchar(255)}>, <{IN user_password varchar(60)}>);
+CALL retirement_simulation_study.user_read(<{IN user_email varchar(255)}>, <{IN user_password varchar(60)}>);
 ```
 ### user_update_email
 ```sql
-CALL `retirement_simulation_study`.`user_update_email`(<{IN user_email varchar(255)}>, <{IN user_password varchar(60)}>, <{IN user_new_email varchar(60)}>);
+CALL retirement_simulation_study.user_update_email(<{IN user_email varchar(255)}>, <{IN user_password varchar(60)}>, <{IN user_new_email varchar(60)}>);
 ```
 ### user_update_name
 ```sql
-CALL `retirement_simulation_study`.`user_update_name`(<{IN user_email varchar(255)}>, <{IN user_password varchar(60)}>, <{IN user_title varchar(20)}>, <{IN user_fname varchar(60)}>, <{IN user_initial varchar(1)}>, <{IN user_lname varchar(60)}>);
+CALL retirement_simulation_study.user_update_name(<{IN user_email varchar(255)}>, <{IN user_password varchar(60)}>, <{IN user_title varchar(20)}>, <{IN user_fname varchar(60)}>, <{IN user_initial varchar(1)}>, <{IN user_lname varchar(60)}>);
 ```
 ### user_update_password
 ```sql
-CALL `retirement_simulation_study`.`user_update_password`(<{IN user_email varchar(255)}>, <{IN user_password varchar(60)}>, <{IN user_new_password varchar(60)}>);
+CALL retirement_simulation_study.user_update_password(<{IN user_email varchar(255)}>, <{IN user_password varchar(60)}>, <{IN user_new_password varchar(60)}>);
 ```
 # Surveys
 ## Participant Data Survey
 ### survey_pd_create
 ```sql
-CALL `retirement_simulation_study`.`survey_pd_create`(<{IN token_client_id int(10) unsigned}>, <{IN token_auth_code char(40)}>, <{IN survey_pd_address_1 varchar(255)}>, <{IN survey_pd_address_2 varchar(255)}>, <{IN survey_pd_addr_city varchar(40)}>, <{IN survey_pd_addr_state varchar(2)}>, <{IN survey_pd_addr_zip varchar(10)}>, <{IN survey_pd_birthdate date}>, <{IN survey_pd_income decimal(15,2) unsigned}>, <{IN survey_pd_marital varchar(45)}>);
+CALL retirement_simulation_study.survey_pd_create(<{IN token_client_id int(10) unsigned}>, <{IN token_auth_code char(40)}>, <{IN survey_pd_address_1 varchar(255)}>, <{IN survey_pd_address_2 varchar(255)}>, <{IN survey_pd_addr_city varchar(40)}>, <{IN survey_pd_addr_state varchar(2)}>, <{IN survey_pd_addr_zip varchar(10)}>, <{IN survey_pd_birthdate date}>, <{IN survey_pd_income decimal(15,2) unsigned}>, <{IN survey_pd_marital varchar(45)}>);
 ```
 ### survey_pd_read
 ```sql
-CALL `retirement_simulation_study`.`survey_pd_read`(<{IN token_client_id int(10) unsigned}>, <{IN token_auth_code char(40)}>);
+CALL retirement_simulation_study.survey_pd_read(<{IN token_client_id int(10) unsigned}>, <{IN token_auth_code char(40)}>);
 ```
 ### survey_pd_status
 ```sql
-CALL `retirement_simulation_study`.`survey_pd_status`(<{IN token_client_id int(10) unsigned}>, <{IN token_auth_code char(40)}>);
+CALL retirement_simulation_study.survey_pd_status(<{IN token_client_id int(10) unsigned}>, <{IN token_auth_code char(40)}>);
 ```
 ### survey_pd_update
 ```sql
-CALL `retirement_simulation_study`.`survey_pd_update`(<{IN token_client_id int(10) unsigned}>, <{IN token_auth_code char(40)}>, <{IN survey_pd_address_1 varchar(255)}>, <{IN survey_pd_address_2 varchar(255)}>, <{IN survey_pd_addr_city varchar(40)}>, <{IN survey_pd_addr_state varchar(2)}>, <{IN survey_pd_addr_zip varchar(10)}>, <{IN survey_pd_birthdate date}>, <{IN survey_pd_income decimal(15,2) unsigned}>, <{IN survey_pd_marital varchar(45)}>);
+CALL retirement_simulation_study.survey_pd_update(<{IN token_client_id int(10) unsigned}>, <{IN token_auth_code char(40)}>, <{IN survey_pd_address_1 varchar(255)}>, <{IN survey_pd_address_2 varchar(255)}>, <{IN survey_pd_addr_city varchar(40)}>, <{IN survey_pd_addr_state varchar(2)}>, <{IN survey_pd_addr_zip varchar(10)}>, <{IN survey_pd_birthdate date}>, <{IN survey_pd_income decimal(15,2) unsigned}>, <{IN survey_pd_marital varchar(45)}>);
 ```
 ## Retirement Survey
 ### survey_rt_create
 ```sql
-CALL `retirement_simulation_study`.`survey_rt_create`(<{IN token_client_id int(10) unsigned}>, <{IN token_auth_code char(40)}>, <{IN survey_rt_age int(10) unsigned}>, <{IN survey_rt_goal decimal(15,2) unsigned}>, <{IN survey_rt_curr_savings decimal(15,2) unsigned}>, <{IN survey_rt_employer_deposit double unsigned}>, <{IN survey_rt_lifetime_concern bit(1)}>, <{IN survey_rt_ss bit(1)}>);
+CALL retirement_simulation_study.survey_rt_create(<{IN token_client_id int(10) unsigned}>, <{IN token_auth_code char(40)}>, <{IN survey_rt_age int(10) unsigned}>, <{IN survey_rt_goal decimal(15,2) unsigned}>, <{IN survey_rt_curr_savings decimal(15,2) unsigned}>, <{IN survey_rt_employer_deposit double unsigned}>, <{IN survey_rt_lifetime_concern bit(1)}>, <{IN survey_rt_ss bit(1)}>);
 ```
 ### survey_rt_read
 ```sql
-CALL `retirement_simulation_study`.`survey_rt_read`(<{IN token_client_id int(10) unsigned}>, <{IN token_auth_code char(40)}>);
+CALL retirement_simulation_study.survey_rt_read(<{IN token_client_id int(10) unsigned}>, <{IN token_auth_code char(40)}>);
 ```
 ### survey_rt_status
 ```sql
-CALL `retirement_simulation_study`.`survey_rt_status`(<{IN token_client_id int(10) unsigned}>, <{IN token_auth_code char(40)}>);
+CALL retirement_simulation_study.survey_rt_status(<{IN token_client_id int(10) unsigned}>, <{IN token_auth_code char(40)}>);
 ```
 ### survey_rt_update
 ```sql
-CALL `retirement_simulation_study`.`survey_rt_update`(<{IN token_client_id int(10) unsigned}>, <{IN token_auth_code char(40)}>, <{IN survey_rt_age int(10) unsigned}>, <{IN survey_rt_goal decimal(15,2) unsigned}>, <{IN survey_rt_curr_savings decimal(15,2) unsigned}>, <{IN survey_rt_employer_deposit double unsigned}>, <{IN survey_rt_lifetime_concern bit(1)}>, <{IN survey_rt_ss bit(1)}>);
+CALL retirement_simulation_study.survey_rt_update(<{IN token_client_id int(10) unsigned}>, <{IN token_auth_code char(40)}>, <{IN survey_rt_age int(10) unsigned}>, <{IN survey_rt_goal decimal(15,2) unsigned}>, <{IN survey_rt_curr_savings decimal(15,2) unsigned}>, <{IN survey_rt_employer_deposit double unsigned}>, <{IN survey_rt_lifetime_concern bit(1)}>, <{IN survey_rt_ss bit(1)}>);
 ```
 # Simulation
 ## Session Management
 ### sim_session_create
 ```sql
-CALL `retirement_simulation_study`.`sim_session_create`(<{IN token_client_id int(10) unsigned}>, <{IN token_auth_code char(40)}>, <{IN session_initial_balance decimal(15,2)}>, <{IN session_deposit_personal decimal(15,2)}>, <{IN session_deposit_work decimal(15,2)}>, <{IN session_deposit_salary decimal(15,2)}>, <{IN session_retirement_goal decimal(15,2)}>);
+CALL retirement_simulation_study.sim_session_create(<{IN token_client_id int(10) unsigned}>, <{IN token_auth_code char(40)}>, <{IN session_initial_balance decimal(15,2)}>, <{IN session_deposit_personal decimal(15,2)}>, <{IN session_deposit_work decimal(15,2)}>, <{IN session_deposit_salary decimal(15,2)}>, <{IN session_retirement_goal decimal(15,2)}>);
 ```
 ### sim_session_status
 ```sql
-CALL `retirement_simulation_study`.`sim_session_status`(<{IN token_client_id int(10) unsigned}>, <{IN token_auth_code char(40)}>);
+CALL retirement_simulation_study.sim_session_status(<{IN token_client_id int(10) unsigned}>, <{IN token_auth_code char(40)}>);
 ```
 ### sim_session_close
 ```sql
-CALL `retirement_simulation_study`.`sim_session_close`(<{IN token_client_id int(10) unsigned}>, <{IN token_auth_code char(40)}>);
+CALL retirement_simulation_study.sim_session_close(<{IN token_client_id int(10) unsigned}>, <{IN token_auth_code char(40)}>);
 ```
 ## State
 ### sim_session_read
 ```sql
-CALL `retirement_simulation_study`.`sim_session_read`(<{IN token_client_id int(10) unsigned}>, <{IN token_auth_code char(40)}>);
+CALL retirement_simulation_study.sim_session_read(<{IN token_client_id int(10) unsigned}>, <{IN token_auth_code char(40)}>);
 ```
 ### sim_session_update
 ```sql
-CALL `retirement_simulation_study`.`sim_session_update`(<{IN token_client_id int(10) unsigned}>, <{IN token_auth_code char(40)}>, <{IN user_inv_large_cap double unsigned}>, <{IN user_inv_small_cap double unsigned}>, <{IN user_inv_real_estate double unsigned}>, <{IN user_inv_international double unsigned}>, <{IN user_inv_bonds double unsigned}>, <{IN user_inv_cash double unsigned}>, <{IN user_inv_gold double unsigned}>);
+CALL retirement_simulation_study.sim_session_update(<{IN token_client_id int(10) unsigned}>, <{IN token_auth_code char(40)}>, <{IN user_inv_large_cap double unsigned}>, <{IN user_inv_small_cap double unsigned}>, <{IN user_inv_real_estate double unsigned}>, <{IN user_inv_international double unsigned}>, <{IN user_inv_bonds double unsigned}>, <{IN user_inv_cash double unsigned}>, <{IN user_inv_gold double unsigned}>);
 ```
 ## Market
 ### sim_market_read
 ```sql
-CALL `retirement_simulation_study`.`sim_market_read`(<{IN token_client_id int(10) unsigned}>, <{IN token_auth_code char(40)}>, <{IN session_id INT(10) unsigned}>, <{IN max_history_size int(10) unsigned}>);
+CALL retirement_simulation_study.sim_market_read(<{IN token_client_id int(10) unsigned}>, <{IN token_auth_code char(40)}>, <{IN session_id INT(10) unsigned}>, <{IN max_history_size int(10) unsigned}>);
 ```
 # Administration
 ## Metadata
 ### metadata_user_count
 ```sql
-CALL `retirement_simulation_study`.`metadata_user_count`(<{IN token_client_id int(10) unsigned}>, <{IN token_auth_code char(40)}>);
+CALL retirement_simulation_study.metadata_user_count(<{IN token_client_id int(10) unsigned}>, <{IN token_auth_code char(40)}>);
 ```
