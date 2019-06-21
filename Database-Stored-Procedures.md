@@ -95,20 +95,35 @@ Given a valid user email and BCrypt password hash combination, and a new BCrypt 
 ## Participant Data Survey
 ### survey_pd_create
 ```sql
-CALL survey_pd_create(<{IN token_client_id int(10) unsigned}>, <{IN token_auth_code char(40)}>, <{IN survey_pd_address_1 varchar(255)}>, <{IN survey_pd_address_2 varchar(255)}>, <{IN survey_pd_addr_city varchar(40)}>, <{IN survey_pd_addr_state varchar(2)}>, <{IN survey_pd_addr_zip varchar(10)}>, <{IN survey_pd_birthdate date}>, <{IN survey_pd_income decimal(15,2) unsigned}>, <{IN survey_pd_marital varchar(45)}>);
+CALL survey_pd_create(
+    <{IN token_client_id int(10) unsigned}>,
+    <{IN token_auth_code char(40)}>,
+    <{IN survey_pd_address_1 varchar(255)}>,
+    <{IN survey_pd_address_2 varchar(255)}>,
+    <{IN survey_pd_addr_city varchar(40)}>,
+    <{IN survey_pd_addr_state varchar(2)}>,
+    <{IN survey_pd_addr_zip varchar(10)}>,
+    <{IN survey_pd_birthdate date}>,
+    <{IN survey_pd_income decimal(15,2) unsigned}>,
+    <{IN survey_pd_marital varchar(45)}>
+);
 ```
+Given a valid client ID and corresponding authentication code, and responses to participant data survey, records those responses for the corresponding user provided that no such survey response already exists.
 ### survey_pd_read
 ```sql
 CALL survey_pd_read(<{IN token_client_id int(10) unsigned}>, <{IN token_auth_code char(40)}>);
 ```
+Given a valid client ID and corresponding authentication code, returns a user's participant data survey response if exists.
 ### survey_pd_status
 ```sql
 CALL survey_pd_status(<{IN token_client_id int(10) unsigned}>, <{IN token_auth_code char(40)}>);
 ```
+Given a valid client ID and corresponding authentication code, returns a 2-field row result: whether the user has a recorded participant survey response and if it does, whether that response is user-generated (preseed=false) or preseeded (preseed=true).
 ### survey_pd_update
 ```sql
 CALL survey_pd_update(<{IN token_client_id int(10) unsigned}>, <{IN token_auth_code char(40)}>, <{IN survey_pd_address_1 varchar(255)}>, <{IN survey_pd_address_2 varchar(255)}>, <{IN survey_pd_addr_city varchar(40)}>, <{IN survey_pd_addr_state varchar(2)}>, <{IN survey_pd_addr_zip varchar(10)}>, <{IN survey_pd_birthdate date}>, <{IN survey_pd_income decimal(15,2) unsigned}>, <{IN survey_pd_marital varchar(45)}>);
 ```
+Given a valid client ID and corresponding authentication code, and responses to participant data survey, updates those responses for the corresponding user provided a survey response already exists.
 ## Retirement Survey
 ### survey_rt_create
 ```sql
