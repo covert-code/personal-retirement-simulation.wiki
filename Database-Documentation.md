@@ -4,6 +4,6 @@ Installation of the MySQL database schema, containing all tables, triggers, proc
 
 Note that user data is not included and will need to be loaded separately in production.
 
-# Documentation Links
+# Documentation Pages
 * [Stored Procedure Endpoints](https://github.com/covert-code/personal-retirement-simulation/wiki/Database-Stored-Procedures) - Callable stored procedures intended for access to EXECUTE privilege users.
 * Table Specifications
