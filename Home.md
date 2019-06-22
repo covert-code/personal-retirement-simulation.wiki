@@ -9,4 +9,4 @@ There are 3 distinct application elements to the overall system design.
 
 # Documentation
 ## Database
-[Stored Procedure Endpoints](/Database-Stored-Procedures)
+[Stored Procedure Endpoints](https://github.com/covert-code/personal-retirement-simulation/wiki/Database-Stored-Procedures)
