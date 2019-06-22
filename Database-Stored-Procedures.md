@@ -1,5 +1,9 @@
 The following stored procedures are accessible to server user execute privilege from the MySQL `retirement-simulation-study` database.
 
+# Table of Contents
+* [Administration](#Administration)
+ * [Metadata](#Metadata)
+
 # User Authentication
 ## Session Authentication
 ### auth_login
