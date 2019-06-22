@@ -155,6 +155,7 @@ CALL survey_rt_create(
     <{IN survey_rt_ss bit(1)}>
 );
 ```
+Given a valid client ID and corresponding authentication code, and responses to retirement survey, records those responses for the corresponding user provided that no such survey response already exists.
 ### survey_rt_read
 ```sql
 CALL survey_rt_read(
@@ -162,6 +163,7 @@ CALL survey_rt_read(
     <{IN token_auth_code char(40)}>
 );
 ```
+Given a valid client ID and corresponding authentication code, returns a user's retirement survey response if exists.
 ### survey_rt_status
 ```sql
 CALL survey_rt_status(
@@ -169,6 +171,7 @@ CALL survey_rt_status(
     <{IN token_auth_code char(40)}>
 );
 ```
+Given a valid client ID and corresponding authentication code, returns a 2-field row result: whether the user has a recorded retirement survey response and if it does, whether that response is user-generated (preseed=false) or preseeded (preseed=true).
 ### survey_rt_update
 ```sql
 CALL survey_rt_update(
@@ -182,6 +185,7 @@ CALL survey_rt_update(
     <{IN survey_rt_ss bit(1)}>
 );
 ```
+Given a valid client ID and corresponding authentication code, and responses to retirement survey, updates those responses for the corresponding user provided a survey response already exists.
 # Simulation
 ## Session Management
 ### sim_session_create
@@ -196,31 +200,65 @@ CALL sim_session_create(
     <{IN session_retirement_goal decimal(15,2)}>
 );
 ```
+Given a valid client ID and corresponding authentication code, and initial parameters, initializes a new active retirement simulation simulation session for a user provided no active retirement simulation session exists.
 ### sim_session_status
 ```sql
-CALL sim_session_status(<{IN token_client_id int(10) unsigned}>, <{IN token_auth_code char(40)}>);
+CALL sim_session_status(
+    <{IN token_client_id int(10) unsigned}>,
+    <{IN token_auth_code char(40)}>
+);
 ```
+Given a valid client ID and corresponding authentication code, returns returns a 2-field row result: the total number of retirement simulation sessions recorded for the user and if there is an active retirement simulation session.
 ### sim_session_close
 ```sql
-CALL sim_session_close(<{IN token_client_id int(10) unsigned}>, <{IN token_auth_code char(40)}>);
+CALL sim_session_close(
+    <{IN token_client_id int(10) unsigned}>,
+    <{IN token_auth_code char(40)}>
+);
 ```
+Given a valid client ID and corresponding authentication code, finalizes and deactivates the user's active retirement simulation provided one exists.
 ## State
 ### sim_session_read
 ```sql
-CALL sim_session_read(<{IN token_client_id int(10) unsigned}>, <{IN token_auth_code char(40)}>);
+CALL sim_session_read(
+    <{IN token_client_id int(10) unsigned}>,
+    <{IN token_auth_code char(40)}>
+);
 ```
+Given a valid client ID and corresponding authentication code, returns the simulation parameter state of the user's active retirement simulation provided one exists.
 ### sim_session_update
 ```sql
-CALL sim_session_update(<{IN token_client_id int(10) unsigned}>, <{IN token_auth_code char(40)}>, <{IN user_inv_large_cap double unsigned}>, <{IN user_inv_small_cap double unsigned}>, <{IN user_inv_real_estate double unsigned}>, <{IN user_inv_international double unsigned}>, <{IN user_inv_bonds double unsigned}>, <{IN user_inv_cash double unsigned}>, <{IN user_inv_gold double unsigned}>);
+CALL sim_session_update(
+    <{IN token_client_id int(10) unsigned}>,
+    <{IN token_auth_code char(40)}>,
+    <{IN user_inv_large_cap double unsigned}>,
+    <{IN user_inv_small_cap double unsigned}>,
+    <{IN user_inv_real_estate double unsigned}>,
+    <{IN user_inv_international double unsigned}>,
+    <{IN user_inv_bonds double unsigned}>,
+    <{IN user_inv_cash double unsigned}>,
+    <{IN user_inv_gold double unsigned}>
+);
 ```
+Given a valid client ID and corresponding authentication code, and user input parameters, advances the state of the user's active retirement simulation provided one exists.
 ## Market
 ### sim_market_read
 ```sql
-CALL sim_market_read(<{IN token_client_id int(10) unsigned}>, <{IN token_auth_code char(40)}>, <{IN session_id INT(10) unsigned}>, <{IN max_history_size int(10) unsigned}>);
+CALL sim_market_read(
+    <{IN token_client_id int(10) unsigned}>,
+    <{IN token_auth_code char(40)}>,
+    <{IN session_id INT(10) unsigned}>,
+    <{IN max_history_size int(10) unsigned}>
+);
 ```
+Given a valid client ID, corresponding authentication code, and simulation session id assigned to that user, reads back a specified number of market years for the session provided such a session exists.
 # Administration
 ## Metadata
 ### metadata_user_count
 ```sql
-CALL metadata_user_count(<{IN token_client_id int(10) unsigned}>, <{IN token_auth_code char(40)}>);
+CALL metadata_user_count(
+    <{IN token_client_id int(10) unsigned}>,
+    <{IN token_auth_code char(40)}>
+);
 ```
+Given a valid client ID and corresponding authentication code assigned to a listed administrator user account, returns the total registered user count.
