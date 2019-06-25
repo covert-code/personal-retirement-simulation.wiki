@@ -16,6 +16,13 @@ The following stored procedures are accessible to server user execute privilege 
 
 # User Authentication
 ## Session Authentication
+### auth_salt
+```sql
+CALL auth_salt(
+    <{IN user_email varchar(255)}>
+);
+```
+Given a registered user email, returns the salt for the password associated with that account.
 ### auth_login
 ```sql
 CALL auth_login(
