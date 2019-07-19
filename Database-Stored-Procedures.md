@@ -114,9 +114,9 @@ CALL user_update_password(
 Given a valid user email and BCrypt password hash combination, and a new BCrypt password hash, changes the user password hash to the new hash.
 # Surveys
 ## Participant Data Survey
-### survey_pd_create
+### survey_pd_write
 ```sql
-CALL survey_pd_create(
+CALL survey_pd_write(
     <{IN token_client_id int(10) unsigned}>,
     <{IN token_auth_code char(40)}>,
     <{IN survey_pd_address_1 varchar(255)}>,
@@ -129,7 +129,7 @@ CALL survey_pd_create(
     <{IN survey_pd_marital varchar(45)}>
 );
 ```
-Given a valid client ID and corresponding authentication code, and responses to participant data survey, records those responses for the corresponding user provided that no such survey response already exists.
+Given a valid client ID and corresponding authentication code, and responses to participant data survey, records those responses for the corresponding user. Inserts a new record if the user's participant data survey record does not already exist.
 ### survey_pd_read
 ```sql
 CALL survey_pd_read(
@@ -137,35 +137,11 @@ CALL survey_pd_read(
     <{IN token_auth_code char(40)}>
 );
 ```
-Given a valid client ID and corresponding authentication code, returns a user's participant data survey response if exists.
-### survey_pd_status
-```sql
-CALL survey_pd_status(
-    <{IN token_client_id int(10) unsigned}>,
-    <{IN token_auth_code char(40)}>
-);
-```
-Given a valid client ID and corresponding authentication code, returns a 2-field row result: whether the user has a recorded participant survey response and if it does, whether that response is user-generated (preseed=false) or preseeded (preseed=true).
-### survey_pd_update
-```sql
-CALL survey_pd_update(
-    <{IN token_client_id int(10) unsigned}>,
-    <{IN token_auth_code char(40)}>,
-    <{IN survey_pd_address_1 varchar(255)}>,
-    <{IN survey_pd_address_2 varchar(255)}>,
-    <{IN survey_pd_addr_city varchar(40)}>,
-    <{IN survey_pd_addr_state varchar(2)}>,
-    <{IN survey_pd_addr_zip varchar(10)}>,
-    <{IN survey_pd_birthdate date}>,
-    <{IN survey_pd_income decimal(15,2) unsigned}>,
-    <{IN survey_pd_marital varchar(45)}>
-);
-```
-Given a valid client ID and corresponding authentication code, and responses to participant data survey, updates those responses for the corresponding user provided a survey response already exists.
+Given a valid client ID and corresponding authentication code, returns a user's participant data survey response if exists, beginning with a bit field indicating whether the data has been prerecorded.
 ## Retirement Survey
 ### survey_rt_create
 ```sql
-CALL survey_rt_create(
+CALL survey_rt_write(
     <{IN token_client_id int(10) unsigned}>,
     <{IN token_auth_code char(40)}>,
     <{IN survey_rt_age int(10) unsigned}>,
@@ -176,7 +152,7 @@ CALL survey_rt_create(
     <{IN survey_rt_ss bit(1)}>
 );
 ```
-Given a valid client ID and corresponding authentication code, and responses to retirement survey, records those responses for the corresponding user provided that no such survey response already exists.
+Given a valid client ID and corresponding authentication code, and responses to retirement survey, records those responses for the corresponding user. Inserts a new record if the user's retirement survey record does not already exist.
 ### survey_rt_read
 ```sql
 CALL survey_rt_read(
@@ -184,29 +160,7 @@ CALL survey_rt_read(
     <{IN token_auth_code char(40)}>
 );
 ```
-Given a valid client ID and corresponding authentication code, returns a user's retirement survey response if exists.
-### survey_rt_status
-```sql
-CALL survey_rt_status(
-    <{IN token_client_id int(10) unsigned}>,
-    <{IN token_auth_code char(40)}>
-);
-```
-Given a valid client ID and corresponding authentication code, returns a 2-field row result: whether the user has a recorded retirement survey response and if it does, whether that response is user-generated (preseed=false) or preseeded (preseed=true).
-### survey_rt_update
-```sql
-CALL survey_rt_update(
-    <{IN token_client_id int(10) unsigned}>,
-    <{IN token_auth_code char(40)}>,
-    <{IN survey_rt_age int(10) unsigned}>,
-    <{IN survey_rt_goal decimal(15,2) unsigned}>,
-    <{IN survey_rt_curr_savings decimal(15,2) unsigned}>,
-    <{IN survey_rt_employer_deposit double unsigned}>,
-    <{IN survey_rt_lifetime_concern bit(1)}>,
-    <{IN survey_rt_ss bit(1)}>
-);
-```
-Given a valid client ID and corresponding authentication code, and responses to retirement survey, updates those responses for the corresponding user provided a survey response already exists.
+Given a valid client ID and corresponding authentication code, returns a user's retirement survey response if exists, beginning with a bit field indicating whether the data has been prerecorded.
 # Simulation
 ## Session Management
 ### sim_session_create
