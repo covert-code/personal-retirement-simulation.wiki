@@ -139,7 +139,7 @@ CALL survey_pd_read(
 ```
 Given a valid client ID and corresponding authentication code, returns a user's participant data survey response if exists, beginning with a bit field indicating whether the data has been prerecorded.
 ## Retirement Survey
-### survey_rt_create
+### survey_rt_write
 ```sql
 CALL survey_rt_write(
     <{IN token_client_id int(10) unsigned}>,
