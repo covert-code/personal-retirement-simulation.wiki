@@ -125,7 +125,8 @@ CALL survey_pd_write(
     <{IN survey_pd_addr_state varchar(2)}>,
     <{IN survey_pd_addr_zip varchar(10)}>,
     <{IN survey_pd_birthdate date}>,
-    <{IN survey_pd_income decimal(15,2) unsigned}>,
+    <{IN survey_pd_income_min decimal(15,2) unsigned}>,
+    <{IN survey_pd_income_max decimal(15,2) unsigned}>,
     <{IN survey_pd_marital varchar(45)}>
 );
 ```
